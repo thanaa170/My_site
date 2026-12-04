@@ -2,6 +2,44 @@
 <head>
     <title>موقع Thanaa Esam Eldin لتعلم البرمجة</title>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        img, video {
+            max-width: 100%;
+            height: auto;
+        }
+
+        .lesson-image {
+            width: 600px;
+            border: 3px solid black;
+            cursor: zoom-in;
+        }
+
+        #image-viewer {
+            max-width: 90%;
+            max-height: 90%;
+            padding: 2.5em 1em 1em;
+            border: 0;
+            background: #222;
+        }
+
+        #image-viewer::backdrop {
+            background: rgba(0, 0, 0, 0.85);
+        }
+
+        #image-viewer img {
+            max-width: 100%;
+            max-height: 80vh;
+        }
+
+        #close-image-viewer {
+            position: absolute;
+            top: 0.5em;
+            right: 0.5em;
+            font-size: 1.5em;
+            cursor: pointer;
+        }
+    </style>
 </head>
 
 <body bgcolor="lightblue" text="black" link="blue" vlink="purple">
@@ -53,7 +91,7 @@
 <h1><font color="darkblue">الدرس 1: أساسيات Python</font></h1>
 <p>مقدمة عن لغة بايثون والمفاهيم الأساسية وأمثلة عملية.</p>
 <center>
-    <a href="python-basics.jpg"><img src="python-basics.jpg" width="600" border="3"></a>
+    <a href="python-basics.jpg" class="lesson-image-link"><img class="lesson-image" src="python-basics.jpg" alt="ملخص الدرس الأول: أساسيات لغة Python"></a>
     <br>
     <font size="2" color="gray">اضغطي على الصورة لتكبيرها</font>
 </center>
@@ -63,7 +101,7 @@
 <h1><font color="darkblue">الدرس 2: المتغيرات وأنواع البيانات والعمليات</font></h1>
 <p>كيف نخزن القيم ونتعامل معها بالعمليات الحسابية والمنطقية.</p>
 <center>
-    <a href="variables.jpg"><img src="variables.jpg" width="600" border="3"></a>
+    <a href="variables.jpg" class="lesson-image-link"><img class="lesson-image" src="variables.jpg" alt="ملخص الدرس الثاني: المتغيرات وأنواع البيانات والعمليات"></a>
     <br>
     <font size="2" color="gray">اضغطي على الصورة لتكبيرها</font>
 </center>
@@ -73,7 +111,7 @@
 <h1><font color="darkblue">الدرس 3: الشروط والحلقات والدوال</font></h1>
 <p>التحكم في تدفق البرنامج وتكرار الأوامر وتنظيم الكود في دوال.</p>
 <center>
-    <a href="conditions-loops.jpg"><img src="conditions-loops.jpg" width="600" border="3"></a>
+    <a href="conditions-loops.jpg" class="lesson-image-link"><img class="lesson-image" src="conditions-loops.jpg" alt="ملخص الدرس الثالث: الشروط والحلقات والدوال"></a>
     <br>
     <font size="2" color="gray">اضغطي على الصورة لتكبيرها</font>
 </center>
@@ -83,7 +121,7 @@
 <h1><font color="darkblue">الدرس 4: القوائم والقواميس والمجموعات و Tuples</font></h1>
 <p>أنواع تخزين البيانات في بايثون والفرق بينها.</p>
 <center>
-    <a href="collections.jpg"><img src="collections.jpg" width="600" border="3"></a>
+    <a href="collections.jpg" class="lesson-image-link"><img class="lesson-image" src="collections.jpg" alt="ملخص الدرس الرابع: القوائم والقواميس والمجموعات و Tuples"></a>
     <br>
     <font size="2" color="gray">اضغطي على الصورة لتكبيرها</font>
 </center>
@@ -93,7 +131,7 @@
 <h1><font color="darkblue">الدرس 5: OOP والمكتبات ومعالجة الاستثناءات</font></h1>
 <p>البرمجة الكائنية والوحدات والتعامل مع الملفات وأهم المكتبات.</p>
 <center>
-    <a href="oop-modules-files.jpg"><img src="oop-modules-files.jpg" width="600" border="3"></a>
+    <a href="oop-modules-files.jpg" class="lesson-image-link"><img class="lesson-image" src="oop-modules-files.jpg" alt="ملخص الدرس الخامس: البرمجة الكائنية والمكتبات ومعالجة الاستثناءات"></a>
     <br>
     <font size="2" color="gray">اضغطي على الصورة لتكبيرها</font>
 </center>
@@ -104,17 +142,45 @@
 
 <center>
     <h2>الفيديو الأول</h2>
-    <video width="500" height="300" controls>
+    <video width="500" controls>
         <source src="video1.mp4" type="video/mp4">
         متصفحك لا يدعم تشغيل الفيديو.
     </video>
 
     <h2>الفيديو الثاني</h2>
-    <video width="500" height="300" controls>
+    <video width="500" controls>
         <source src="video2.mp4" type="video/mp4">
         متصفحك لا يدعم تشغيل الفيديو.
     </video>
 </center>
+
+<dialog id="image-viewer" aria-label="عارض الصور">
+    <button id="close-image-viewer" type="button" aria-label="إغلاق الصورة">&times;</button>
+    <img id="expanded-image" alt="">
+</dialog>
+
+<script>
+    var imageViewer = document.getElementById("image-viewer");
+    var expandedImage = document.getElementById("expanded-image");
+
+    document.querySelectorAll(".lesson-image-link").forEach(function(link) {
+        link.onclick = function(event) {
+            event.preventDefault();
+            var image = link.querySelector("img");
+            expandedImage.src = image.src;
+            expandedImage.alt = image.alt;
+            imageViewer.showModal();
+        };
+    });
+
+    document.getElementById("close-image-viewer").onclick = function() {
+        imageViewer.close();
+    };
+
+    imageViewer.onclick = function(event) {
+        if (event.target === imageViewer) imageViewer.close();
+    };
+</script>
 
 <hr>
 
